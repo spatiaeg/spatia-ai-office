@@ -1,0 +1,12 @@
+[Unit]
+Description=Karim owner sourcing run (SPATIA)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=karim
+WorkingDirectory=/opt/karim
+EnvironmentFile=/etc/karim.env
+ExecStart=/opt/karim/run-karim.sh
+TimeoutStartSec=45min

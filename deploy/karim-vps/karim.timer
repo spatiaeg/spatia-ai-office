@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Karim every 3 hours, 08:00-23:00 Cairo time
+
+[Timer]
+# Cairo is UTC+2: 06:00, 09:00 ... 21:00 UTC = 08:00 ... 23:00 Cairo
+OnCalendar=*-*-* 06,09,12,15,18,21:00:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
